@@ -1,6 +1,6 @@
 # Claude 모델 레퍼런스
 
-> 마지막 업데이트: 2026-11-16  
+> 마지막 업데이트: 2026-11-30  
 > 소스: https://platform.claude.com/docs/en/about-claude/models/overview
 
 ---
@@ -67,7 +67,7 @@
 |------|--------|------|
 | Claude Haiku 4.5 | `claude-haiku-4-5-20251001` | 활성 (레거시, Haiku 5.5로 대체) |
 | Claude Opus 4.6 | `claude-opus-4-6` | 활성 |
-| Claude Sonnet 4.5 | `claude-sonnet-4-5-20250929` | ⚠️ 은퇴 예고 (2026-11-30) |
+| Claude Sonnet 4.5 | `claude-sonnet-4-5-20250929` | ❌ 은퇴 (2026-11-30) |
 | Claude Opus 4.5 | `claude-opus-4-5-20251101` | 활성 |
 | Claude Opus 4.1 | `claude-opus-4-1-20250805` | ❌ 은퇴 (2026-08-05) |
 | **Claude Sonnet 4** | `claude-sonnet-4-20250514` | ❌ 은퇴 (2026-06-15) |
@@ -89,7 +89,7 @@
 
 - **Fable 5.2** 지원 — Fast Mode $16/$80/MTok (2026-11-09)
 - **Opus 5** 지원 — Fast Mode $10/$50/MTok (v2.1.219)
-- **Opus 4.8** 지원 (Claude API only); Max 플랜 사용자 기본 활성화 — ⚠️ 2026-10-30 deprecated, **2026-11-30 제거 예정**. 이후 요청 시 오류 반환(표준 Opus 4.8 폴백 없음). Opus 5.5로 마이그레이션 권장
+- ~~**Opus 4.8**~~: 2026-11-30 제거됨. `claude-opus-4-8` + `speed: "fast"` 요청 시 오류 반환 (표준 Opus 4.8 폴백 없음). **Opus 5.5 Fast Mode로 마이그레이션 필요**
 - ~~Opus 4.7~~: 2026-07-24 제거됨 (v2.1.219) → `speed: "fast"` 요청 시 오류 반환. **Opus 5·4.8로 마이그레이션 필요**
 - ~~Opus 4.6~~: 2026-06-29 제거됨
 - 최대 2.5배 빠른 출력 토큰 생성 (프리미엄 가격)

@@ -1,11 +1,23 @@
 # Claude API 릴리즈 노트
 
-> 마지막 업데이트: 2026-11-23  
+> 마지막 업데이트: 2026-11-30  
 > 소스: https://platform.claude.com/docs/en/release-notes/overview
 
 ---
 
 ## 2026년 11월
+
+### 2026-11-23
+- **Claude Enterprise Analytics API 버그 수정 2건**:
+  - `List User Activity` 엔드포인트 웹 검색 집계 오류 수정 — `web_search_count`가 일부 검색 툴 누락. 수정 후 증가 가능. 2026-11-17(UTC) 이후 데이터에만 소급 적용.
+  - `Get Connector Usage` 엔드포인트 집계 오류 수정 — 세션 집계 변경 이후 `individual_auth_distinct_user_count` 및 `managed_auth_distinct_user_count`에서 커넥터 사용자 누락. 2026-11-19(UTC) 이후 데이터에만 소급 적용.
+- **예고 (2026-11-24 적용 예정)** — `Get Chat Project Usage` 엔드포인트 프로젝트 활동 집계 오류 수정 예정. Cowork 클라우드 세션 이동 이후 메시지 누락 문제. 적용 후 `message_count`·`distinct_conversation_count`·`distinct_user_count` 증가 가능.
+
+### 2026-11-20
+- **Claude Enterprise Analytics API 세션 집계 규칙 변경** (Chat and Cowork unified) — 세션 시작 조건 변경:
+  - **신규 규칙**: UTC 일(日) 기준 Claude가 처음으로 Bash 명령 실행·파일 생성·파일 편집 시 세션 시작, 해당 UTC 일 종료 시 종료
+  - **기존 규칙**: 채팅이 Cowork 클라우드 세션으로 이동 시 세션 집계
+  - 단계적 롤아웃 중 — 채팅별 적용 시점 상이. `List User Activity`의 `chat_cowork_unified_metrics` 세션·메시지·도구·커넥터·아티팩트 집계값 모두 변동 가능.
 
 ### 2026-11-17
 - **연결 결제(Linked billing) 베타 출시** (`user-profiles-billing-2026-10-01` 베타 헤더) — 고객이 본인의 Claude 조직을 통해 앱 내 Claude 사용량을 직접 결제 가능. 각 `/v1/messages` 또는 `/v1/chat/completions` 요청에 `billing_policy` 설정으로 결제 주체 선택. Claude Console에서 고객이 지출 한도 설정·앱 연결 해제 가능. Anthropic에 직접 API 사용료를 지불하는 조직 고객에 한해 작동.
@@ -21,12 +33,14 @@
 - **Claude Fable 5.2** (`claude-fable-5-2`) 출시 — 새 기본 Fable 모델. 1M 컨텍스트, 128k 출력. $8/$40/MTok (Fable 5.1 대비 20% 저렴). 캐시 읽기 $0.20/MTok. Fast Mode $16/$80/MTok. 초기 테스트에서 Fable 5.1 대비 약 55% 감소한 블록률. 항상 켜지는 Adaptive Thinking.
 - **Claude Mythos 5.2** (`claude-mythos-5-2`) 출시 — Fable 5.2와 동일 사양·가격. Anthropic 인증 조직(사이버 검증 프로그램 등) 대상 제한 제공. 배치 처리 $4/$20/MTok.
 
-### Claude Code CLI (2026-11-23 싱크 기준 최신 버전)
+### Claude Code CLI (2026-11-30 싱크 기준 최신 버전)
 
 > 소스: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 
 | 버전 | 주요 변경 |
 |------|---------|
+| **v2.1.332** | MCP 서버 스킬 베타 추가 (`server:skill` 형태로 `/` 메뉴 노출); `PreSkillShellCommand` 훅 이벤트 추가 (스킬·명령 인라인 쉘 차단); `awsCredentialExport` 10분 타임아웃 추가; `sonnet` 별칭 Google Cloud Agent Platform·Foundry → Sonnet 5.5, Foundry `opus` → Opus 5.5 (Bedrock `sonnet`은 Sonnet 4.5 유지); `sonnet` Bedrock Mantle 별칭 Haiku 4.5 오인 수정 → 이제 Sonnet 5; Fable 5.1 프롬프트 캐싱 수정; Grep `-o` 멀티라인 행 번호 오류·`-A`/`-B` 무시 수정; 다수 플랫폼별(Bedrock·Foundry·Agent Platform) 모델 별칭·스텝다운 수정; 90+ 버그 수정 (MCP·Code Mode·Cloud sessions·VSCode·Remote Control 등) |
+| **v2.1.331** | Amazon Bedrock·Google Cloud Agent Platform·Microsoft Foundry·Claude Platform on AWS에서 Code Mode 터미널 지원 추가; Claude apps 게이트웨이 `oidc.groups_jsonpath` 추가 (JSONPath 그룹 읽기); `claude doctor` API 연결 섹션 추가; `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` 환경변수 추가; tap-mode 음성 받아쓰기 중지 알림 추가; PushNotification 헤드리스 세션 판단 오류 수정; `/install-github-app` 단계 건너뜀 수정; `/compact` 자동 압축 XML 태그 포함 요약 손실 수정; Code Mode 대용량 스크립트 출력 중간 소실 수정; Code Mode `--bare` 모드 사용 가능 명령 미고지 수정; MCP 툴 호출 최대 30분 대기 수정; 다수 버그 수정 |
 | **v2.1.330** | 엔터프라이즈 Admin Console 조직 로그인 지원; **easel 내장 모드 추가** (차트 자동 생성 — Pro/Max/Team/Enterprise, macOS·Linux); `CLAUDE_CODE_FULL_SIGN_IN_LINK=1` 추가; 셀프 호스팅 러너 `--start-dir`/`SELF_HOSTED_RUNNER_START_DIR` 추가; `/loop`·예약 작업 최대 **7일→30일** 연장; `rm` 루트·홈·최상위 폴더 승인 요청 강화; `deniedMcpServers` 이름 항목이 동일 URL의 다른 커넥터에 영향 안 주도록 변경; Code Mode 대규모 버그 수정 (이미지·PDF 인식, 메모리 등); 2.1.329의 `max_tokens` 초과 자동 재시도 복원; [VSCode] `/fork`·`/workflows` 추가, 새 설정 3종(`escapeStopsClaude`·`pinPrompt`·`contextUsageThreshold`); 다수 셀프 호스팅 러너·MCP·Code Mode 버그 수정 |
 | **v2.1.329** | 신뢰 대화상자 훅 선언 위치 경고 추가; `/tasks`에 예약 작업·`/loop` 웨이크업·목표·포크 표시 추가; `/mcp` 서버 페이지에 "Server message" 행 추가; `/status`에 "Marketplace auto-update" 행 추가; OTel 활성 상태에서 Code Mode 켜기 지원; `~/.claude.json` 기본값 초기화 버그 수정; macOS 반복 로그아웃 수정; Code Mode 메모리 누수·완료 편집 숨김 수정; `/code-review <pr number>` 잘못된 브랜치 리뷰 수정; MCP `application/octet-stream` PDF·이미지 저장 오류 수정; 다수 버그 수정 |
 | **v2.1.325** | zstd 압축 응답 디코딩 보안 수정; Code Mode 관련 버그 수정 (워크트리 경로 처리·`~` 경로 프로젝트 외부 쓰기 등); 샌드박스 보안 강화 (`.claude` 설정 파일 보호·워크트리 공유 git 폴더 보호); 아티팩트 외부 공개 여부 자동 모드 판단 수정; 다수 권한 규칙 버그 수정 (복합 Bash 명령 허용 갭·특정 Bash deny 규칙 미적용·`rm` 폴더 판단 오류); MCP 연결·OTel·예약 작업·자격증명 격리 다수 수정; [VSCode] 모델 선택 체크·노력 선택기·로그인 화면 개선; [Claude Tag] 아티팩트 링크 카드 수정 |
