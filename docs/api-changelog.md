@@ -1,17 +1,48 @@
 # Claude API 릴리즈 노트
 
-> 마지막 업데이트: 2026-11-30  
+> 마지막 업데이트: 2026-12-07  
 > 소스: https://platform.claude.com/docs/en/release-notes/overview
 
 ---
 
+## 2026년 12월
+
+### 2026-12-04
+- **Inference hooks 파일 검사 베타** (Claude Enterprise) — 멤버가 claude.ai에 업로드하는 파일을 AI 보안 서버에서 허용·거부 가능.
+
+### 2026-12-03
+- **Terraform 프로바이더 베타** — 조직 리소스(워크스페이스·서비스 계정·WIF 이슈어·규칙) 및 Claude Managed Agents 리소스(에이전트·환경·볼트·스킬)를 코드로 관리 가능. 소스 주소: `anthropics/anthropic`.
+
+### 2026-12-01
+- **Claude Managed Agents on Amazon Bedrock 베타** — AWS가 운영·과금하고 IAM으로 접근 제어.
+
+### Claude Code CLI (2026-12-07 싱크 기준 최신 버전)
+
+> 소스: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+| 버전 | 주요 변경 |
+|------|---------|
+| **v2.1.337** | mod 창 `overflowY="scroll"` 지원; `/plugin install <git address>` 터미널에서 직접 설치; 버튼에 `Box`·`Image` 픽처 카드 추가; MCP 서버 세부 정보에 `built_in` 필드 추가; 스킬 "백그라운드 실행" 옵션(Desktop·Cloud·Remote Control); `--trace off` 기본값 Playwright 개선; 프라이빗 아티팩트 오인 수정; git 브랜치 컴팩션 후 소실 수정; 멀티라인 커맨드 붙여넣기 여백 수정; `/loop` 포크 세션 이중 실행 수정; 60+ 버그 수정 (VSCode·Remote Control·Cloud sessions·플러그인·예약 작업·Windows 등) |
+| **v2.1.336** | Enterprise Admin Console 조직용 훅·상태줄 설정 추가; Bedrock·Foundry 등 베이스 URL 추가; IdP 로그인(Bedrock 프록시, `/login`); `/status`에 Admin Console 조직 행 추가; Remote Control 팀원 권한 프롬프트 응답 지원; `/help` 명령 목록 검색 추가; Claude Desktop 터미널 클릭 가능 파일명 (macOS·Linux) 추가; mod `$.process.open` 장수 자식 프로세스 지원; 대용량 편집 diff 프리즈 수정; 워크트리 종료 행업 수정; HTTP MCP 서버 최대 25초 지연 수정; 60+ 버그 수정 (VSCode·Remote Control·Cloud sessions·플러그인·예약 작업 등) |
+
+---
+
 ## 2026년 11월
+
+### 2026-11-30
+- **Claude Sonnet 4.5 은퇴** — `claude-sonnet-4-5-20250929`·`claude-sonnet-4-5` 요청 오류 반환. Claude Sonnet 5.5로 마이그레이션 필요.
+- **Claude Opus 4.8 Fast Mode 제거** — `speed: "fast"` 요청 오류 반환. Opus 4.8 표준 속도는 계속 사용 가능. Fast Mode 유지 시 `claude-opus-5-5` + `speed: "fast"` 로 마이그레이션. Claude Managed Agents 에이전트 설정 업데이트 필요.
+- **Enterprise Analytics API** — `GET /v1/organizations/analytics/projects` 추가 (신규 프로젝트 경험 일일 사용량 보고, 베타).
+- **Compliance API** — 신규 프로젝트 경험 커버리지 추가 (베타). 원격 세션 목록에 `project_ids[]` 필터 추가.
 
 ### 2026-11-23
 - **Claude Enterprise Analytics API 버그 수정 2건**:
   - `List User Activity` 엔드포인트 웹 검색 집계 오류 수정 — `web_search_count`가 일부 검색 툴 누락. 수정 후 증가 가능. 2026-11-17(UTC) 이후 데이터에만 소급 적용.
   - `Get Connector Usage` 엔드포인트 집계 오류 수정 — 세션 집계 변경 이후 `individual_auth_distinct_user_count` 및 `managed_auth_distinct_user_count`에서 커넥터 사용자 누락. 2026-11-19(UTC) 이후 데이터에만 소급 적용.
 - **예고 (2026-11-24 적용 예정)** — `Get Chat Project Usage` 엔드포인트 프로젝트 활동 집계 오류 수정 예정. Cowork 클라우드 세션 이동 이후 메시지 누락 문제. 적용 후 `message_count`·`distinct_conversation_count`·`distinct_user_count` 증가 가능.
+- **Claude Opus 4.5 Deprecated** — 2027-01-22 은퇴 예정. Claude Opus 5.5 마이그레이션 권장.
+- **Enterprise Frontier Safeguards (EFS) 베타 출시** — Zero Data Retention 대상 조직용. 암호화된 Sealed Safety Data를 고객 클라우드 버킷에 저장.
+- **조직 웹훅 신규 이벤트** — `external_storage.failed` / `external_storage.recovered` (고객 관리 외부 스토리지 장애/복구). 조직 웹훅 베타에 추가.
 
 ### 2026-11-20
 - **Claude Enterprise Analytics API 세션 집계 규칙 변경** (Chat and Cowork unified) — 세션 시작 조건 변경:

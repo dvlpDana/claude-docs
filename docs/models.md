@@ -1,6 +1,6 @@
 # Claude 모델 레퍼런스
 
-> 마지막 업데이트: 2026-11-30  
+> 마지막 업데이트: 2026-12-07  
 > 소스: https://platform.claude.com/docs/en/about-claude/models/overview
 
 ---
@@ -53,7 +53,7 @@
 | 플랫폼 | Fable 5.2 | Mythos 5.2 | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 | Fable 5.1 | Fable 5 | Opus 5 | Opus 4.8 | Sonnet 5 | Sonnet 4.6 |
 |--------|---------|---------|---------|---------|---------|---------|--------|--------|---------|---------|----------|
 | Claude API | `claude-fable-5-2` | `claude-mythos-5-2` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` | `claude-fable-5-1` | `claude-fable-5` | `claude-opus-5` | `claude-opus-4-8` | `claude-sonnet-5` | `claude-sonnet-4-6` |
-| AWS Bedrock | `anthropic.claude-fable-5-2`※ | 인증 조직 | `anthropic.claude-opus-5-5`※ | `anthropic.claude-sonnet-5-5`※ | `anthropic.claude-haiku-5-5` | `anthropic.claude-fable-5-1` | `anthropic.claude-fable-5` | `anthropic.claude-opus-5`※ | `anthropic.claude-opus-4-8` | `anthropic.claude-sonnet-5` | `anthropic.claude-sonnet-4-6` |
+| AWS Bedrock | `global.anthropic.claude-fable-5-2`※ | 인증 조직 | `anthropic.claude-opus-5-5`※ | `anthropic.claude-sonnet-5-5`※ | `anthropic.claude-haiku-5-5` | `anthropic.claude-fable-5-1` | `anthropic.claude-fable-5` | `anthropic.claude-opus-5`※ | `anthropic.claude-opus-4-8` | `anthropic.claude-sonnet-5` | `anthropic.claude-sonnet-4-6` |
 | Vertex AI (Google managed) | `claude-fable-5-2`※ | 인증 조직 | `claude-opus-5-5`※ | `claude-sonnet-5-5`※ | `claude-haiku-5-5` | `claude-fable-5-1` | `claude-fable-5` | `claude-opus-5`※ | `claude-opus-4-8` | `claude-sonnet-5` | `claude-sonnet-4-6` |
 | Google Cloud (Anthropic managed) ★ | `claude-fable-5-2` | `claude-mythos-5-2` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` | `claude-fable-5-1` | - | - | - | - | - |
 | Microsoft Foundry | `claude-fable-5-2` | - | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` | `claude-fable-5-1` | - | - | - | - | - |
@@ -68,7 +68,7 @@
 | Claude Haiku 4.5 | `claude-haiku-4-5-20251001` | 활성 (레거시, Haiku 5.5로 대체) |
 | Claude Opus 4.6 | `claude-opus-4-6` | 활성 |
 | Claude Sonnet 4.5 | `claude-sonnet-4-5-20250929` | ❌ 은퇴 (2026-11-30) |
-| Claude Opus 4.5 | `claude-opus-4-5-20251101` | 활성 |
+| Claude Opus 4.5 | `claude-opus-4-5-20251101` | ⚠️ Deprecated (2027-01-22 은퇴 예정, Opus 5.5 마이그레이션 권장) |
 | Claude Opus 4.1 | `claude-opus-4-1-20250805` | ❌ 은퇴 (2026-08-05) |
 | **Claude Sonnet 4** | `claude-sonnet-4-20250514` | ❌ 은퇴 (2026-06-15) |
 | **Claude Opus 4** | `claude-opus-4-20250514` | ❌ 은퇴 (2026-06-15) |
